@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Lifestyle and Health Problems</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #050505;
+            color: #fff;
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        .presentation {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 60px 80px;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Затемнение как на макете */
+        .slide::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(curnetColor, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.65) 100%);
+            background-color: rgba(0, 0, 0, 0.75);
+            z-index: 1;
+        }
+
+        .slide-header {
+            position: relative;
+            z-index: 2;
+            font-size: 18px;
+            font-weight: 200;
+            color: rgba(255, 255, 255, 0.4);
+            letter-spacing: 1px;
+        }
+
+        .slide-body {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin-top: auto;
+            margin-bottom: auto;
+        }
+
+        /* Стили заголовков строго по шаблону */
+        h1, h2 {
+            font-size: 64px;
+            font-weight: 200;
+            line-height: 1.15;
+            letter-spacing: -1px;
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        .include-line {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 20px;
+            font-weight: 200;
+            color: rgba(255, 255, 255, 0.4);
+            margin-top: 40px;
+        }
+
+        .include-line::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Верстка Слайда 2 (План проекта) */
+        .plan-container {
+            width: 100%;
+            max-width: 480px;
+            margin-left: auto; /* Сдвинут вправо как на скрине */
+            margin-right: 10%;
+        }
+
+        .plan-item {
+            display: flex;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 16px;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .plan-num {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.3);
+            width: 60px;
+        }
+
+        /* Навигация внизу справа */
+        .controls-layer {
+            position: absolute;
+            bottom: 60px;
+            right: 80px;
+            display: flex;
+            gap: 16px;
+            z-index: 10;
+        }
+
+        .nav-btn {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s, transform 0.2s;
+        }/* Кнопка НАЗАД — темная, полупрозрачная */
+        .btn-back {
+            background: rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Кнопка ВПЕРЕД — светлая, контрастная */
+        .btn-forward {
+            background: #f4ede4;
+            color: #111;
+        }
+
+        .nav-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="presentation">
+        
+        <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1400');">
+            <div class="slide-header">01</div>
+            <div class="slide-body">
+                <h1>Modern lifestyle<br>and health problems</h1>
+                <div class="include-line">Include</div>
+            </div>
+        </div>
+
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1444653389962-8149286c578a?q=80&w=1400');">
+            <div class="slide-header">02</div>
+            <div class="slide-body" style="display: flex; width: 100%; justify-content: space-between; align-items: flex-end; max-width: 100%;">
+                <h2>Plan of<br>the project</h2>
+                <div class="plan-container">
+                    <div class="plan-item"><span class="plan-num">01</span><span>Common unhealthy habits</span></div>
+                    <div class="plan-item"><span class="plan-num">02</span><span>Causes of health problems</span></div>
+                    <div class="plan-item"><span class="plan-num">03</span><span>Physical and mental health</span></div>
+                    <div class="plan-item"><span class="plan-num">04</span><span>Healthy lifestyle tips</span></div>
+                    <div class="plan-item"><span class="plan-num">05</span><span>Personal opinion</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=1400');">
+            <div class="slide-header">03</div>
+            <div class="slide-body">
+                <h2>Common<br>unhealthy<br>habits</h2>
+                <div class="include-line"></div>
+            </div>
+        </div>
+
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1527261834078-9b37d35a4a32?q=80&w=1400');">
+            <div class="slide-header">04</div>
+            <div class="slide-body">
+                <h2>Causes of<br>health<br>problems</h2>
+                <div class="include-line"></div>
+            </div>
+        </div>
+
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=1400');">
+            <div class="slide-header">05</div>
+            <div class="slide-body">
+                <h2>Physical<br>and mental<br>health</h2>
+                <div class="include-line"></div>
+            </div>
+        </div>
+
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=1400');">
+            <div class="slide-header">06</div>
+            <div class="slide-body">
+                <h2>Healthy<br>lifestyle<br>tips</h2>
+                <div class="include-line"></div>
+            </div>
+        </div>
+
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1506784983877-45594efa4cbe?q=80&w=1400');">
+            <div class="slide-header">07</div>
+            <div class="slide-body">
+                <h2>Personal<br>opinion</h2>
+                <div class="include-line"></div>
+            </div>
+        </div><div class="controls-layer">
+            <button class="nav-btn btn-back" onclick="moveSlide(-1)">
+                <svg viewBox="0 0 24 24"><path d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z"/></svg>
+            </button>
+            <button class="nav-btn btn-forward" onclick="moveSlide(1)">
+                <svg viewBox="0 0 24 24"><path d="M4,11V13H16L10.5,18.5L11.92,19.92L19.84,12L11.92,4.08L10.5,5.5L16,11H4Z"/></svg>
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        let currentActive = 0;
+        const allSlides = document.querySelectorAll('.slide');
+
+        function moveSlide(step) {
+            allSlides[currentActive].classList.remove('active');
+            
+            currentActive += step;
+            
+            if (currentActive >= allSlides.length) currentActive = 0;
+            if (currentActive < 0) currentActive = allSlides.length - 1;
+            
+            allSlides[currentActive].classList.add('active');
+        }
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'ArrowRight') moveSlide(1);
+            if (event.key === 'ArrowLeft') moveSlide(-1);
+        });
+    </script>
+</body>
+</html>
